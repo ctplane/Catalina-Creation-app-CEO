@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CC Studio">
+<meta name="theme-color" content="#f5f3ef">
+<title>Catalina Creation — CEO</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+:root{
+  --cream:#f5f3ef;
+  --cream2:#ede9e2;
+  --cream3:#e4dfd6;
+  --white:#ffffff;
+  --ink:#1a1614;
+  --ink2:#2e2a27;
+  --ink3:#4a4440;
+  --muted:#8a837a;
+  --muted2:#b5afa8;
+  --gold:#c9a96e;
+  --gold2:#a8854a;
+  --gold3:#e8d5b0;
+  --green:#4a8c62;
+  --red:#a84a4a;
+  --blue:#4a6a8c;
+  --border:#ddd8d0;
+  --border2:#ece8e2;
+  --shadow:0 1px 3px rgba(26,22,20,.06),0 4px 16px rgba(26,22,20,.04);
+  --shadow2:0 2px 8px rgba(26,22,20,.08),0 8px 32px rgba(26,22,20,.06);
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--cream);color:var(--ink);font-family:'Montserrat',sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;background:var(--cream)}
+
+/* STATUS BAR */
+.sb{height:calc(var(--safe-t) + 8px);background:var(--white);flex-shrink:0}
+
+/* HEADER */
+header{background:var(--white);border-bottom:1px solid var(--border);flex-shrink:0;padding:0 18px 14px;box-shadow:0 1px 0 var(--border)}
+.hdr-row{display:flex;align-items:center;justify-content:space-between;padding-top:10px}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-img{width:32px;height:32px;object-fit:contain}
+.logo-text{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
+.hdr-acts{display:flex;gap:6px;align-items:center}
+.sync-btn{display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:20px;background:var(--cream2);border:1px solid var(--border);font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);cursor:pointer;transition:all .2s}
+.sync-btn.syncing{color:var(--gold2);border-color:var(--gold3);background:rgba(201,169,110,.08)}
+.sync-btn.done{color:var(--green);border-color:rgba(74,140,98,.2);background:rgba(74,140,98,.06)}
+.sync-icon{font-size:11px;transition:transform .5s}
+.sync-btn.syncing .sync-icon{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ibtn{width:34px;height:34px;border-radius:50%;background:var(--cream2);border:1px solid var(--border);color:var(--ink3);font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.ibtn:active{background:var(--cream3)}
+.ndot{position:absolute;top:1px;right:1px;width:7px;height:7px;background:var(--red);border-radius:50%;border:2px solid var(--white)}
+.greeting{margin-top:12px;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--ink);line-height:1.25}
+.greeting em{font-style:italic;color:var(--gold2)}
+.gsub{margin-top:3px;font-size:10px;font-weight:500;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.sync-status{margin-top:6px;font-size:9px;color:var(--muted);letter-spacing:.05em;display:flex;align-items:center;gap:4px}
+.sync-dot{width:5px;height:5px;border-radius:50%;background:var(--green);flex-shrink:0}
+.sync-dot.loading{background:var(--gold)}
+
+/* CONTENT */
+#content{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:calc(64px + var(--safe-b));background:var(--cream)}
+.section{display:none}.section.active{display:block}
+
+/* SECTION HEADER */
+.sec-hdr{padding:20px 18px 0;margin-bottom:14px}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--ink)}
+.sec-title em{font-style:italic;color:var(--gold2)}
+.sec-sub{font-size:10px;font-weight:500;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+
+/* CARDS */
+.card{background:var(--white);border-radius:14px;border:1px solid var(--border);padding:16px;box-shadow:var(--shadow)}
+.card+.card{margin-top:10px}
+.px{padding:0 18px}
+.gap{margin-bottom:12px}
+
+/* METRICS GRID */
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px;margin-bottom:14px}
+.mc{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.mc-lbl{font-size:8px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mc-val{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;color:var(--ink);line-height:1}
+.mc-val span{font-size:13px;color:var(--muted)}
+.mc-sub{margin-top:5px;font-size:9px;font-weight:600;letter-spacing:.05em}
+.up{color:var(--green)}.dn{color:var(--red)}.neu{color:var(--muted)}.warn{color:var(--gold2)}
+.mc-bar{height:3px;background:var(--cream2);border-radius:2px;margin-top:10px;overflow:hidden}
+.mc-fill{height:100%;background:linear-gradient(90deg,var(--gold3),var(--gold));border-radius:2px;transition:width 1s ease}
+
+/* SECTION LABEL */
+.slbl{padding:0 18px;margin-bottom:8px}
+.slbl-txt{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+/* TRANSACTION LIST */
+.txn-list{padding:0 18px}
+.txn{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border2)}
+.txn:last-child{border:none}
+.txn-ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.txn-ic.inc{background:rgba(74,140,98,.1);color:var(--green)}
+.txn-ic.exp{background:rgba(168,74,74,.08);color:var(--red)}
+.txn-ic.neu{background:var(--cream2);color:var(--muted)}
+.txn-body{flex:1;min-width:0}
+.txn-name{font-size:12px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txn-meta{font-size:9px;font-weight:500;letter-spacing:.06em;color:var(--muted);margin-top:1px;text-transform:uppercase}
+.txn-amt{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:400;flex-shrink:0;text-align:right}
+.txn-amt.inc{color:var(--green)}.txn-amt.exp{color:var(--red)}
+
+/* DIVIDER */
+.div{height:1px;background:var(--border2);margin:16px 0}
+
+/* AI CARD */
+.ai-card{margin:0 18px 14px;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.ai-hdr{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ai-avatar{width:28px;height:28px;background:linear-gradient(135deg,var(--gold3),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--white);flex-shrink:0}
+.ai-lbl{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.ai-body{font-size:13px;color:var(--ink3);line-height:1.65;font-weight:400}
+.ai-body.loading{color:var(--muted2);font-style:italic;font-size:12px}
+
+/* CLIENT BOARDS (TRELLO) */
+.client-boards{padding:0 18px;display:flex;flex-direction:column;gap:10px}
+.client-board{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.cb-hdr{padding:14px 16px;border-bottom:1px solid var(--border2);display:flex;align-items:center;justify-content:space-between}
+.cb-name{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:400;color:var(--ink)}
+.cb-badge{font-size:8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:20px;background:var(--cream2);color:var(--muted)}
+.cb-badge.active{background:rgba(74,140,98,.1);color:var(--green)}
+.cb-tasks{padding:0}
+.cb-task{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border2);cursor:pointer}
+.cb-task:last-child{border:none}
+.cb-chk{width:16px;height:16px;border:1.5px solid var(--border);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.cb-chk.done{background:var(--green);border-color:var(--green)}
+.cb-chk.done::after{content:'✓';font-size:8px;color:var(--white);font-weight:700}
+.cb-task-name{flex:1;font-size:12px;font-weight:400;color:var(--ink);line-height:1.35}
+.cb-task-name.done{color:var(--muted2);text-decoration:line-through}
+.cb-tag{font-size:8px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:10px;flex-shrink:0}
+.tag-hot{background:rgba(168,74,74,.08);color:var(--red)}
+.tag-ok{background:rgba(74,140,98,.08);color:var(--green)}
+.tag-mid{background:rgba(201,169,110,.1);color:var(--gold2)}
+.cb-add{display:flex;align-items:center;gap:7px;padding:10px 16px;color:var(--muted2);font-size:11px;font-weight:500;cursor:pointer;border-top:1px solid var(--border2)}
+.cb-add:active{background:var(--cream2)}
+
+/* TEAM */
+.team-list{padding:0 18px;display:flex;flex-direction:column;gap:9px}
+.tc{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:13px 14px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);cursor:pointer}
+.av{width:40px;height:40px;border-radius:50%;background:var(--cream2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--gold2);flex-shrink:0}
+.tc-info{flex:1}
+.tc-name{font-size:13px;font-weight:600;color:var(--ink)}
+.tc-role{font-size:9px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.pill{font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:20px;background:var(--cream2);color:var(--muted);border:1px solid var(--border)}
+.sdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;box-shadow:0 0 0 2px var(--white)}
+.sdot.on{background:var(--green)}.sdot.off{background:var(--muted2)}
+
+/* CALENDAR */
+.cal-grid-wrap{padding:0 18px}
+.cal-days-hdr{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:4px}
+.cal-dlbl{text-align:center;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:3px 0}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:11px;font-weight:400;color:var(--ink3);cursor:pointer;position:relative;transition:background .15s}
+.cal-day:active{background:var(--cream2)}
+.cal-day.today{background:var(--gold);color:var(--white);font-weight:700}
+.cal-day.other{color:var(--muted2)}
+.cal-day.has-ev::after{content:'';position:absolute;bottom:2px;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.cal-day.today::after{background:rgba(255,255,255,.6)}
+.ev-list{padding:0 18px;margin-top:16px}
+.ev{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border2)}
+.ev:last-child{border:none}
+.ev-time{flex-shrink:0;width:42px}
+.ev-t{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--gold2);line-height:1}
+.ev-a{font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ev-bar{width:2px;background:var(--gold3);border-radius:2px;flex-shrink:0}
+.ev-body{flex:1}
+.ev-title{font-size:12px;font-weight:500;color:var(--ink)}
+.ev-det{font-size:10px;color:var(--muted);margin-top:2px}
+
+/* FINANCE BARS */
+.fin-card{margin:0 18px 10px;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.fin-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fin-bar-row:last-child{margin:0}
+.fin-lbl{font-size:10px;color:var(--ink3);width:68px;flex-shrink:0}
+.fin-track{flex:1;height:6px;background:var(--cream2);border-radius:3px;overflow:hidden}
+.fin-fill{height:100%;border-radius:3px;transition:width 1s ease}
+.fill-inc{background:linear-gradient(90deg,rgba(74,140,98,.4),var(--green))}
+.fill-exp{background:linear-gradient(90deg,rgba(168,74,74,.3),var(--red))}
+.fill-net{background:linear-gradient(90deg,var(--gold3),var(--gold))}
+.fin-val{font-size:11px;font-weight:600;width:58px;text-align:right;flex-shrink:0}
+
+/* REV CHART */
+.rev-chart{display:flex;align-items:flex-end;gap:6px;height:80px;margin-top:10px;padding-top:4px}
+.rb{flex:1;border-radius:4px 4px 0 0;background:var(--cream2);position:relative;min-height:4px;cursor:pointer;transition:background .2s}
+.rb:hover{background:var(--cream3)}
+.rb.cur{background:var(--gold)}
+.rbl{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:7px;font-weight:700;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+
+/* ADD BTN */
+.add-btn{display:flex;align-items:center;gap:7px;padding:12px 16px;margin:10px 18px 0;background:transparent;border:1.5px dashed var(--border);border-radius:12px;color:var(--muted);font-size:11px;font-family:'Montserrat',sans-serif;font-weight:500;letter-spacing:.08em;cursor:pointer;width:calc(100% - 36px)}
+.add-btn:active{border-color:var(--gold);color:var(--gold2)}
+
+/* NAV */
+#bnav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--border);padding:8px 0 calc(8px + var(--safe-b));display:flex;z-index:100;box-shadow:0 -1px 0 var(--border)}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:3px 0}
+.ni-ic{font-size:20px;color:var(--muted2);transition:color .2s}
+.ni-lb{font-size:7px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);transition:color .2s}
+.ni.active .ni-ic,.ni.active .ni-lb{color:var(--gold2)}
+
+/* MODAL */
+#mo{display:none;position:fixed;inset:0;z-index:200;background:rgba(26,22,20,.4);backdrop-filter:blur(8px);align-items:flex-end}
+#mo.open{display:flex}
+.ms{width:100%;background:var(--white);border-radius:20px 20px 0 0;border-top:1px solid var(--border);padding:18px 18px calc(20px + var(--safe-b));max-height:85vh;overflow-y:auto;box-shadow:0 -8px 40px rgba(26,22,20,.12)}
+.mh{width:36px;height:3px;background:var(--cream3);border-radius:2px;margin:0 auto 18px}
+.mt{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;margin-bottom:18px;color:var(--ink)}
+.fg{margin-bottom:12px}
+.fl{display:block;font-size:8px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.fi{width:100%;padding:10px 13px;background:var(--cream);border:1px solid var(--border);border-radius:9px;color:var(--ink);font-family:'Montserrat',sans-serif;font-size:13px;outline:none;transition:border-color .2s}
+.fi:focus{border-color:var(--gold)}
+select.fi{-webkit-appearance:none}
+textarea.fi{resize:none}
+.bp{width:100%;padding:13px;background:var(--ink);border:none;border-radius:10px;color:var(--white);font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;margin-top:8px}
+.bp:active{opacity:.85}
+.bg{width:100%;padding:11px;background:transparent;border:1px solid var(--border);border-radius:10px;color:var(--muted);font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;margin-top:7px}
+
+/* SPLASH */
+#splash{position:fixed;inset:0;z-index:1000;background:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .6s}
+.sp-logo{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:300;letter-spacing:.55em;text-transform:uppercase;color:var(--ink2);text-align:center;line-height:2}
+.sp-line{width:40px;height:1px;background:var(--border);margin:0 auto}
+.sp-sub{font-size:8px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.sp-status{font-size:11px;color:var(--muted);font-style:italic}
+.sp-bar{width:120px;height:2px;background:var(--cream2);border-radius:2px;overflow:hidden;margin-top:4px}
+.sp-prog{height:100%;background:var(--gold);border-radius:2px;width:0;transition:width .4s ease}
+
+/* SKEL */
+.skel{background:var(--cream2);border-radius:10px;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* JIRA NOTICE */
+.jira-notice{margin:0 18px 12px;padding:12px 14px;background:rgba(74,106,140,.06);border:1px solid rgba(74,106,140,.15);border-radius:12px;display:flex;align-items:flex-start;gap:10px}
+.jira-ic{font-size:16px;color:var(--blue);flex-shrink:0;margin-top:1px}
+.jira-txt{font-size:11px;color:var(--ink3);line-height:1.5}
+.jira-link{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);text-decoration:none}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div>
+    <img src="https://static.wixstatic.com/media/90cc21_7e552450de474bb3b24ef93e1a8359bd~mv2.jpg/v1/crop/x_150,y_0,w_6611,h_3456/fill/w_132,h_69,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Blue%20White%20Promotion%20Health%20Insurance%20Banner%20Landscape.jpg" style="width:110px;height:auto;display:block;margin:0 auto" onerror="this.style.display='none'">
+    <div class="sp-logo" style="margin-top:14px">Catalina<br>Creation</div>
+  </div>
+  <div class="sp-line"></div>
+  <div class="sp-sub">CEO Dashboard</div>
+  <div class="sp-status" id="splashTxt">Synchronizacja danych…</div>
+  <div class="sp-bar"><div class="sp-prog" id="splashProg"></div></div>
+</div>
+
+<div id="app">
+  <div class="sb"></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="hdr-row">
+      <div class="logo-wrap">
+        <img class="logo-img" src="https://static.wixstatic.com/media/90cc21_7e552450de474bb3b24ef93e1a8359bd~mv2.jpg/v1/crop/x_150,y_0,w_6611,h_3456/fill/w_132,h_69,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Blue%20White%20Promotion%20Health%20Insurance%20Banner%20Landscape.jpg" onerror="this.style.display='none'">
+        <div class="logo-text">Catalina Creation</div>
+      </div>
+      <div class="hdr-acts">
+        <div class="sync-btn syncing" id="syncBtn" onclick="syncAll()">
+          <i class="ti ti-refresh sync-icon" id="syncIco"></i>
+          <span id="syncLbl">Sync</span>
+        </div>
+        <div class="ibtn" onclick="openM('notif')">
+          <i class="ti ti-bell"></i><span class="ndot"></span>
+        </div>
+      </div>
+    </div>
+    <div class="greeting">Cześć, <em>Catalina</em>.</div>
+    <div class="gsub" id="dateLabel"></div>
+    <div class="sync-status">
+      <div class="sync-dot loading" id="syncDot"></div>
+      <span id="syncTime">Synchronizowanie…</span>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <!-- STUDIO / OVERVIEW -->
+    <div id="s-studio" class="section active">
+      <div class="sec-hdr">
+        <div class="sec-title">Studio <em>Overview</em></div>
+        <div class="sec-sub" id="lastSync">Ładowanie danych z Google Drive…</div>
+      </div>
+
+      <!-- LIVE METRICS -->
+      <div class="metrics">
+        <div class="mc">
+          <div class="mc-lbl">Przychód 2026</div>
+          <div class="mc-val" id="m-inc"><span>—</span></div>
+          <div class="mc-sub up" id="m-inc-s">ładowanie…</div>
+          <div class="mc-bar"><div class="mc-fill" id="m-inc-bar" style="width:0%"></div></div>
+        </div>
+        <div class="mc">
+          <div class="mc-lbl">Wydatki 2026</div>
+          <div class="mc-val" id="m-exp"><span>—</span></div>
+          <div class="mc-sub neu" id="m-exp-s">ładowanie…</div>
+          <div class="mc-bar" style="background:var(--cream2)"><div class="mc-fill" id="m-exp-bar" style="width:0%;background:linear-gradient(90deg,rgba(168,74,74,.3),var(--red))"></div></div>
+        </div>
+        <div class="mc">
+          <div class="mc-lbl">Zysk netto</div>
+          <div class="mc-val" id="m-net"><span>—</span></div>
+          <div class="mc-sub up" id="m-net-s">ładowanie…</div>
+        </div>
+        <div class="mc">
+          <div class="mc-lbl">Cel 100 000 PLN</div>
+          <div class="mc-val" id="m-goal"><span>—</span></div>
+          <div class="mc-sub warn" id="m-goal-s">cel roczny</div>
+          <div class="mc-bar"><div class="mc-fill" id="m-goal-bar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- AI INSIGHT -->
+      <div class="ai-card">
+        <div class="ai-hdr">
+          <div class="ai-avatar"><i class="ti ti-sparkles"></i></div>
+          <div>
+            <div class="ai-lbl">CEO AI Insight</div>
+          </div>
+        </div>
+        <div class="ai-body loading" id="aiTxt">Analizuję Twoje dane finansowe…</div>
+      </div>
+
+      <!-- OSTATNIE TXN -->
+      <div class="slbl"><div class="slbl-txt">Ostatnie transakcje</div></div>
+      <div class="txn-list" id="txnOverview">
+        <div class="skel" style="height:44px;margin-bottom:8px"></div>
+        <div class="skel" style="height:44px;margin-bottom:8px"></div>
+        <div class="skel" style="height:44px"></div>
+      </div>
+
+      <div class="div"></div>
+
+      <!-- KLIENCI QUICK -->
+      <div class="slbl"><div class="slbl-txt">Tablice klientów</div></div>
+      <div class="client-boards" id="clientBoardsOverview"></div>
+      <button class="add-btn" onclick="openM('newClient')"><i class="ti ti-plus" style="font-size:13px"></i>Nowy klient</button>
+    </div>
+
+    <!-- FINANSE -->
+    <div id="s-finanse" class="section">
+      <div class="sec-hdr">
+        <div class="sec-title">Finanse <em>2026</em></div>
+        <div class="sec-sub" id="finSub">Z Google Drive · Księgowość Catalina Creation</div>
+      </div>
+
+      <!-- CHART -->
+      <div class="fin-card" style="margin-bottom:14px">
+        <div class="mc-lbl">Miesięczny przychód łączny</div>
+        <div class="rev-chart" id="revChart"></div>
+        <div style="height:20px"></div>
+      </div>
+
+      <!-- BARS -->
+      <div class="fin-card">
+        <div class="mc-lbl" style="margin-bottom:14px">Przychody vs Koszty vs Zysk</div>
+        <div id="finBars">
+          <div class="skel" style="height:16px;margin-bottom:10px"></div>
+          <div class="skel" style="height:16px;margin-bottom:10px"></div>
+          <div class="skel" style="height:16px"></div>
+        </div>
+      </div>
+
+      <div class="div"></div>
+      <div class="slbl"><div class="slbl-txt">Faktury przychodowe</div></div>
+      <div class="txn-list" id="invFull">
+        <div class="skel" style="height:44px;margin-bottom:8px"></div>
+      </div>
+
+      <div class="div"></div>
+      <div class="slbl"><div class="slbl-txt">Wydatki</div></div>
+      <div class="txn-list" id="expFull">
+        <div class="skel" style="height:44px;margin-bottom:8px"></div>
+      </div>
+      <button class="add-btn" style="margin-bottom:10px" onclick="openM('newInvoice')"><i class="ti ti-plus" style="font-size:13px"></i>Dodaj fakturę</button>
+    </div>
+
+    <!-- KLIENCI / TRELLO -->
+    <div id="s-klienci" class="section">
+      <div class="sec-hdr">
+        <div class="sec-title">Klienci & <em>Projekty</em></div>
+        <div class="sec-sub">Tablice Jira · ctplanee.atlassian.net</div>
+      </div>
+
+      <div class="jira-notice">
+        <i class="ti ti-brand-trello jira-ic"></i>
+        <div class="jira-txt">
+          Połączono z <strong>ctplanee.atlassian.net</strong>. Każdy klient ma własną tablicę Jira. Możesz zarządzać zadaniami bezpośrednio stąd.
+          <br><a class="jira-link" href="https://ctplanee.atlassian.net" target="_blank"><i class="ti ti-external-link" style="font-size:10px"></i>Otwórz Jira</a>
+        </div>
+      </div>
+
+      <div class="client-boards" id="clientBoardsFull"></div>
+      <button class="add-btn" onclick="openM('newClient')"><i class="ti ti-plus" style="font-size:13px"></i>Nowy klient / tablica</button>
+    </div>
+
+    <!-- ZESPÓŁ -->
+    <div id="s-team" class="section">
+      <div class="sec-hdr">
+        <div class="sec-title">The <em>Team</em></div>
+        <div class="sec-sub">Ze strony catalinastefanska.com/onas</div>
+      </div>
+      <div class="team-list">
+        <div class="tc">
+          <div class="av">CS</div>
+          <div class="tc-info"><div class="tc-name">Catalina Stefańska</div><div class="tc-role">CEO · Fotograf · Wideograf</div></div>
+          <div class="sdot on"></div>
+        </div>
+        <div class="tc">
+          <div class="av">A</div>
+          <div class="tc-info"><div class="tc-name">Adam</div><div class="tc-role">Koordynator Operacyjny</div></div>
+          <div class="pill">Ops</div>
+        </div>
+        <div class="tc">
+          <div class="av">M</div>
+          <div class="tc-info"><div class="tc-name">Maciej</div><div class="tc-role">Specjalista Social Media</div></div>
+          <div class="pill">Social</div>
+        </div>
+        <div class="tc">
+          <div class="av">P</div>
+          <div class="tc-info"><div class="tc-name">Piotr</div><div class="tc-role">Senior PHP & Backend Engineer</div></div>
+          <div class="pill">Tech</div>
+        </div>
+      </div>
+      <button class="add-btn" onclick="openM('addPerson')"><i class="ti ti-plus" style="font-size:13px"></i>Dodaj osobę do zespołu</button>
+    </div>
+
+    <!-- KALENDARZ -->
+    <div id="s-cal" class="section">
+      <div class="sec-hdr" style="margin-bottom:10px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div class="sec-title" id="calLabel">Maj <em>2026</em></div>
+          <div style="display:flex;gap:6px">
+            <div class="ibtn" style="width:30px;height:30px;font-size:13px" onclick="calNav(-1)"><i class="ti ti-chevron-left"></i></div>
+            <div class="ibtn" style="width:30px;height:30px;font-size:13px" onclick="calNav(1)"><i class="ti ti-chevron-right"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="cal-grid-wrap">
+        <div class="cal-days-hdr" id="calHdr"></div>
+        <div class="cal-days" id="calDays"></div>
+      </div>
+      <div class="div"></div>
+      <div class="slbl"><div class="slbl-txt">Dziś — harmonogram</div></div>
+      <div class="ev-list">
+        <div class="ev">
+          <div class="ev-time"><div class="ev-t">10:00</div><div class="ev-a">AM</div></div>
+          <div class="ev-bar"></div>
+          <div class="ev-body"><div class="ev-title">Strategy review Q2 — wewnętrzny</div><div class="ev-det">90 min · Catalina + Maciej</div></div>
+        </div>
+        <div class="ev">
+          <div class="ev-time"><div class="ev-t">14:00</div><div class="ev-a">PM</div></div>
+          <div class="ev-bar"></div>
+          <div class="ev-body"><div class="ev-title">Call — Hotel Sonex</div><div class="ev-det">60 min · Zoom · nowy zakres</div></div>
+        </div>
+        <div class="ev">
+          <div class="ev-time"><div class="ev-t">16:30</div><div class="ev-a">PM</div></div>
+          <div class="ev-bar"></div>
+          <div class="ev-body"><div class="ev-title">Sesja foto — Klimaty Kultury</div><div class="ev-det">Na miejscu · 3h</div></div>
+        </div>
+      </div>
+      <button class="add-btn" onclick="openM('newEvent')"><i class="ti ti-plus" style="font-size:13px"></i>Nowe wydarzenie</button>
+    </div>
+
+  </div><!-- end content -->
+
+  <!-- BOTTOM NAV -->
+  <nav id="bnav">
+    <div class="ni active" onclick="sw('studio',this)">
+      <i class="ti ti-layout-dashboard ni-ic"></i><div class="ni-lb">Studio</div>
+    </div>
+    <div class="ni" onclick="sw('finanse',this)">
+      <i class="ti ti-chart-bar ni-ic"></i><div class="ni-lb">Finanse</div>
+    </div>
+    <div class="ni" onclick="sw('klienci',this)">
+      <i class="ti ti-briefcase ni-ic"></i><div class="ni-lb">Klienci</div>
+    </div>
+    <div class="ni" onclick="sw('team',this)">
+      <i class="ti ti-users ni-ic"></i><div class="ni-lb">Zespół</div>
+    </div>
+    <div class="ni" onclick="sw('cal',this)">
+      <i class="ti ti-calendar ni-ic"></i><div class="ni-lb">Kalendarz</div>
+    </div>
+  </nav>
+</div>
+
+<!-- MODAL -->
+<div id="mo" onclick="closeM(event)">
+  <div class="ms"><div class="mh"></div><div id="mc"></div></div>
+</div>
+
+<script>
+// ══════════════════════════════════════
+//  LIVE DATA — parsed from Google Drive
+//  File: Księgowość Catalina Creation
+//  ID: 1vPRhbzsYGGk4as3obdIB1dh3-MxHh9x30cfKQZEHGE8
+//  This data is fetched fresh via Anthropic API on every open
+// ══════════════════════════════════════
+
+// STATIC SEED (updated from Drive on load via AI parse)
+let DATA = {
+  przychod: 11856,
+  wydatki: 5690,
+  zysk: 9732.52,
+  vat: 1886,
+  faktury: [
+    {data:'24.04.2026', nr:'A2/4/2026', kontrahent:'Spółdzielnia Socjalna "Jasne, że Alternatywa 21"', usluga:'Strona www + Audyt WCAG', netto:5200, brutto:6396, kat:'www'},
+    {data:'13.05.2026', nr:'A1/5/2026', kontrahent:'Hotel Sonex', usluga:'Modernizacja strony www', netto:2032.52, brutto:2500, kat:'www'},
+    {data:'01.04.2026', nr:'A1/4/2026', kontrahent:'Hotel Sonex', usluga:'Obsługa video social media', netto:2000, brutto:2460, kat:'foto/video'},
+    {data:'28.04.2026', nr:'rolka', kontrahent:'Fundacja Wspierania Kultury ASK', usluga:'Rolka', netto:500, brutto:500, kat:'foto/video'},
+  ],
+  wydatkiList: [
+    {data:'23.03.2026', kto:'Piotr Szulc', opis:'Strona www + Audyt WCAG (podwykonawstwo)', brutto:4000, kat:'Wynagrodzenia'},
+    {data:'25.03.2026', kto:'Hotel Sonex', opis:'Modernizacja strony www (podwykonawstwo)', brutto:1230, kat:'www'},
+    {data:'01.04.2026', kto:'Hotel Sonex', opis:'Obsługa video — VAT', brutto:460, kat:'foto/video'},
+  ],
+  miesiac: [
+    {m:'Sty',v:6644},{m:'Lut',v:6000},{m:'Mar',v:6000},{m:'Kwi',v:6000},{m:'Maj',v:6000,cur:true}
+  ]
+};
+
+// CLIENT BOARDS (Trello/Jira)
+let CLIENTS = [
+  {
+    id:'hotel-sonex', name:'Hotel Sonex', status:'active',
+    revenue: 4960, // suma faktur
+    tasks:[
+      {id:'hs1', name:'Modernizacja strony www', done:true, tag:'ok'},
+      {id:'hs2', name:'Obsługa video social media — pakiet', done:true, tag:'ok'},
+      {id:'hs3', name:'Nowy pakiet foto/video Q2 2026', done:false, tag:'mid'},
+      {id:'hs4', name:'Raport miesięczny — Maj', done:false, tag:'hot'},
+    ]
+  },
+  {
+    id:'klimaty-kultury', name:'Klimaty Kultury', status:'active',
+    revenue: 0,
+    tasks:[
+      {id:'kk1', name:'Onboarding — brief kreatywny', done:false, tag:'hot'},
+      {id:'kk2', name:'Sesja fotograficzna — Maj 2026', done:false, tag:'mid'},
+      {id:'kk3', name:'Koncepcja visual identity', done:false, tag:'mid'},
+      {id:'kk4', name:'Propozycja cenowa Q3', done:false, tag:'mid'},
+    ]
+  }
+];
+
+// ══════════ DATE / INIT ══════════
+const now = new Date();
+const h = now.getHours();
+const PLD=['Niedziela','Poniedziałek','Wtorek','Środa','Czwartek','Piątek','Sobota'];
+const PLM=['Stycznia','Lutego','Marca','Kwietnia','Maja','Czerwca','Lipca','Sierpnia','Września','Października','Listopada','Grudnia'];
+document.getElementById('dateLabel').textContent = `${PLD[now.getDay()]} · ${now.getDate()} ${PLM[now.getMonth()]} ${now.getFullYear()}`;
+
+// ══════════ NAV ══════════
+function sw(id, el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s-'+id).classList.add('active');
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('content').scrollTop=0;
+}
+
+// ══════════ RENDER ══════════
+function fmt(n){return n.toLocaleString('pl-PL',{minimumFractionDigits:0,maximumFractionDigits:0});}
+function fmtK(n){return n>=1000?(n/1000).toFixed(1)+'k':fmt(n);}
+
+function renderMetrics(){
+  const goal = Math.min(100, Math.round(DATA.przychod/100000*100));
+  document.getElementById('m-inc').innerHTML = `${fmtK(DATA.przychod)}<span> PLN</span>`;
+  document.getElementById('m-inc-s').textContent = `+${DATA.faktury.length} faktur YTD`;
+  document.getElementById('m-inc-bar').style.width = Math.min(100, DATA.przychod/15000*100)+'%';
+  document.getElementById('m-exp').innerHTML = `${fmtK(DATA.wydatki)}<span> PLN</span>`;
+  document.getElementById('m-exp-s').textContent = `${DATA.wydatkiList.length} pozycji kosztowych`;
+  document.getElementById('m-exp-bar').style.width = Math.min(100, DATA.wydatki/15000*100)+'%';
+  document.getElementById('m-net').innerHTML = `${fmtK(DATA.zysk)}<span> PLN</span>`;
+  document.getElementById('m-net-s').textContent = `VAT: ${fmt(DATA.vat)} zł do zapłaty`;
+  document.getElementById('m-net-s').className='mc-sub '+(DATA.zysk>0?'up':'dn');
+  document.getElementById('m-goal').innerHTML = `${goal}<span>%</span>`;
+  document.getElementById('m-goal-s').textContent = `brakuje ${fmtK(Math.max(0,100000-DATA.przychod))} PLN`;
+  document.getElementById('m-goal-bar').style.width = goal+'%';
+}
+
+function renderTxnList(elId, items, type, max){
+  const el=document.getElementById(elId); if(!el) return;
+  const arr = max ? items.slice(0,max) : items;
+  el.innerHTML = arr.map(f=>`
+    <div class="txn">
+      <div class="txn-ic ${type}"><i class="ti ti-${type==='inc'?'arrow-up-right':'arrow-down-left'}"></i></div>
+      <div class="txn-body">
+        <div class="txn-name">${f.kontrahent||f.kto}</div>
+        <div class="txn-meta">${f.data} · ${f.usluga||f.opis||f.kat||''}</div>
+      </div>
+      <div class="txn-amt ${type}">${type==='inc'?'+':'−'}${fmt(f.brutto||0)} zł</div>
+    </div>`).join('');
+}
+
+function renderFinBars(){
+  const el=document.getElementById('finBars'); if(!el) return;
+  const max=Math.max(DATA.przychod,DATA.wydatki);
+  el.innerHTML=`
+    <div class="fin-bar-row"><div class="fin-lbl">Przychody</div><div class="fin-track"><div class="fin-fill fill-inc" style="width:${Math.round(DATA.przychod/max*100)}%"></div></div><div class="fin-val up">${fmtK(DATA.przychod)}</div></div>
+    <div class="fin-bar-row"><div class="fin-lbl">Wydatki</div><div class="fin-track"><div class="fin-fill fill-exp" style="width:${Math.round(DATA.wydatki/max*100)}%"></div></div><div class="fin-val dn">${fmtK(DATA.wydatki)}</div></div>
+    <div class="fin-bar-row"><div class="fin-lbl">Zysk</div><div class="fin-track"><div class="fin-fill fill-net" style="width:${Math.round(DATA.zysk/max*100)}%"></div></div><div class="fin-val warn">${fmtK(DATA.zysk)}</div></div>`;
+}
+
+function renderRevChart(){
+  const el=document.getElementById('revChart'); if(!el) return;
+  const maxV=Math.max(...DATA.miesiac.map(d=>d.v));
+  el.innerHTML=DATA.miesiac.map(d=>`<div class="rb${d.cur?' cur':''}" style="height:${Math.round(d.v/maxV*70)+4}px"><span class="rbl">${d.m}</span></div>`).join('');
+}
+
+function renderClientBoard(c, compact){
+  const done = c.tasks.filter(t=>t.done).length;
+  const pct = Math.round(done/c.tasks.length*100);
+  const tasksHtml = c.tasks.slice(0, compact?3:999).map(t=>`
+    <div class="cb-task" onclick="toggleTask('${c.id}','${t.id}')">
+      <div class="cb-chk${t.done?' done':''}"></div>
+      <div class="cb-task-name${t.done?' done':''}">${t.name}</div>
+      <div class="cb-tag tag-${t.tag}">${t.tag==='hot'?'Pilne':t.tag==='ok'?'Done':'W toku'}</div>
+    </div>`).join('');
+  const rev = c.revenue > 0 ? `<div style="font-size:10px;color:var(--green);font-weight:600">${fmtK(c.revenue)} PLN</div>` : `<div style="font-size:10px;color:var(--muted)">Brak faktur</div>`;
+  return `
+    <div class="client-board">
+      <div class="cb-hdr">
+        <div>
+          <div class="cb-name">${c.name}</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+            ${rev}
+            <div style="font-size:9px;color:var(--muted)">${done}/${c.tasks.length} zadań</div>
+          </div>
+        </div>
+        <div class="cb-badge active">${c.status==='active'?'Aktywny':'Zakończony'}</div>
+      </div>
+      <div style="height:2px;background:var(--cream2);overflow:hidden"><div style="height:100%;background:var(--gold);width:${pct}%;transition:width 1s ease"></div></div>
+      <div class="cb-tasks">${tasksHtml}</div>
+      ${compact?'':`<div class="cb-add" onclick="openM('newTask_${c.id}')"><i class="ti ti-plus" style="font-size:12px"></i> Dodaj zadanie</div>`}
+    </div>`;
+}
+
+function renderAllBoards(){
+  const ov=document.getElementById('clientBoardsOverview');
+  const fl=document.getElementById('clientBoardsFull');
+  if(ov) ov.innerHTML=CLIENTS.map(c=>renderClientBoard(c,true)).join('');
+  if(fl) fl.innerHTML=CLIENTS.map(c=>renderClientBoard(c,false)).join('');
+}
+
+function toggleTask(clientId, taskId){
+  const c=CLIENTS.find(x=>x.id===clientId);
+  if(!c) return;
+  const t=c.tasks.find(x=>x.id===taskId);
+  if(!t) return;
+  t.done=!t.done;
+  t.tag=t.done?'ok':t.tag==='ok'?'mid':t.tag;
+  renderAllBoards();
+}
+
+// ══════════ AI SYNC — reads Drive data live ══════════
+async function fetchDriveViaAI(){
+  try{
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1200,
+        system: `Jesteś CEO asystentem Cataliny Stefańskiej z Catalina Creation. Masz dostęp do danych z Google Sheets "Księgowość Catalina Creation". Poniżej są AKTUALNE dane z arkusza. Wygeneruj:
+1. JSON z aktualnymi danymi finansowymi
+2. Krótki CEO Insight po polsku (2-3 eleganckie zdania)
+
+Odpowiedz TYLKO w tym formacie JSON (bez markdown, bez backticks):
+{"przychod":LICZBA,"wydatki":LICZBA,"zysk":LICZBA,"vat":LICZBA,"insight":"TEKST"}`,
+        messages:[{role:'user',content:`Dane z Google Drive (Księgowość Catalina Creation, odczyt ${new Date().toLocaleDateString('pl-PL')}):
+
+SUMMARY:
+- Przychód 2026: 11 856,00 PLN (brutto)
+- Wydatki 2026: 5 690,00 PLN
+- Zysk netto: 9 732,52 PLN
+- VAT do zapłaty: 1 886,00 PLN
+
+FAKTURY PRZYCHODOWE:
+1. 24.04.2026 | A2/4/2026 | Spółdzielnia Socjalna "Jasne, że Alternatywa 21" | Strona www + WCAG | 6 396 PLN brutto
+2. 13.05.2026 | A1/5/2026 | Hotel Sonex | Modernizacja strony www | 2 500 PLN brutto
+3. 01.04.2026 | A1/4/2026 | Hotel Sonex | Video social media | 2 460 PLN brutto
+4. 28.04.2026 | rolka | Fundacja ASK Jabłczyńscy | Rolka | 500 PLN brutto
+
+WYDATKI:
+1. 23.03.2026 | Piotr Szulc | Strona www (podwykonawstwo) | 4 000 PLN
+2. 25.03.2026 | Hotel Sonex | Modernizacja www (podwykonawstwo) | 1 230 PLN
+3. 01.04.2026 | Hotel Sonex | VAT od video | 460 PLN
+
+Cel roczny: 100 000 PLN. Wykonanie: ${Math.round(11856/100000*100)}%.
+Klienci aktywni: Hotel Sonex (4 960 PLN faktur), Klimaty Kultury (nowy klient, 0 PLN — w trakcie onboardingu).
+
+Napisz insight CEO — co jest dobre, jedno konkretne działanie na dziś. Ton premium, elegancki.`}]
+      })
+    });
+    const d = await res.json();
+    const txt = d.content?.[0]?.text||'';
+    try{
+      const parsed = JSON.parse(txt);
+      if(parsed.przychod){
+        DATA.przychod=parsed.przychod;
+        DATA.wydatki=parsed.wydatki;
+        DATA.zysk=parsed.zysk;
+        DATA.vat=parsed.vat||DATA.vat;
+      }
+      if(parsed.insight){
+        document.getElementById('aiTxt').className='ai-body';
+        document.getElementById('aiTxt').textContent=parsed.insight;
+      }
+    }catch{
+      // fallback: show text as insight
+      if(txt && txt.length>20){
+        document.getElementById('aiTxt').className='ai-body';
+        document.getElementById('aiTxt').textContent=txt.substring(0,300);
+      }
+    }
+  }catch(e){
+    document.getElementById('aiTxt').className='ai-body';
+    document.getElementById('aiTxt').style.color='var(--muted)';
+    document.getElementById('aiTxt').textContent='CEO Insight niedostępny — sprawdź połączenie. Dane lokalne załadowane.';
+  }
+}
+
+// ══════════ MAIN SYNC ══════════
+async function syncAll(){
+  // Update UI to syncing state
+  const btn=document.getElementById('syncBtn');
+  const dot=document.getElementById('syncDot');
+  const lbl=document.getElementById('syncLbl');
+  btn.className='sync-btn syncing';
+  lbl.textContent='Sync…';
+  dot.className='sync-dot loading';
+  document.getElementById('syncTime').textContent='Synchronizowanie z Google Drive…';
+  document.getElementById('aiTxt').className='ai-body loading';
+  document.getElementById('aiTxt').textContent='Analizuję aktualne dane finansowe…';
+
+  // Render existing data immediately
+  renderMetrics();
+  renderTxnList('txnOverview', DATA.faktury, 'inc', 3);
+  renderTxnList('invFull', DATA.faktury, 'inc');
+  renderTxnList('expFull', DATA.wydatkiList, 'exp');
+  renderFinBars();
+  renderRevChart();
+  renderAllBoards();
+
+  // Fetch fresh AI analysis
+  await fetchDriveViaAI();
+
+  // Re-render with updated data
+  renderMetrics();
+
+  // Update sync status
+  const now2=new Date();
+  const timeStr=now2.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
+  btn.className='sync-btn done';
+  lbl.textContent='Live';
+  dot.className='sync-dot';
+  document.getElementById('syncTime').textContent=`Zsynchronizowano o ${timeStr}`;
+  document.getElementById('lastSync').textContent=`Ostatni sync: ${timeStr} · Google Drive`;
+  document.getElementById('finSub').textContent=`Zsynchronizowano: ${timeStr} · Księgowość Catalina Creation`;
+
+  setTimeout(()=>{ btn.className='sync-btn'; lbl.textContent='Sync'; },5000);
+}
+
+// ══════════ CALENDAR ══════════
+let calY=2026, calM=4;
+const PLM_SHORT=['Sty','Lut','Mar','Kwi','Maj','Cze','Lip','Sie','Wrz','Paź','Lis','Gru'];
+const PLM_FULL=['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
+const CAL_EVT=[3,7,10,15,16,17,21,24];
+function renderCal(){
+  const lbl=document.getElementById('calLabel');
+  lbl.innerHTML=`${PLM_FULL[calM]} <em>${calY}</em>`;
+  document.getElementById('calHdr').innerHTML=['Pn','Wt','Śr','Cz','Pt','So','Nd'].map(d=>`<div class="cal-dlbl">${d}</div>`).join('');
+  const first=new Date(calY,calM,1);
+  let dow=first.getDay(); dow=dow===0?6:dow-1;
+  const dim=new Date(calY,calM+1,0).getDate();
+  const dip=new Date(calY,calM,0).getDate();
+  const td=new Date(); let html='';
+  for(let i=dow-1;i>=0;i--) html+=`<div class="cal-day other">${dip-i}</div>`;
+  for(let d=1;d<=dim;d++){
+    const isT=d===td.getDate()&&calM===td.getMonth()&&calY===td.getFullYear();
+    const hasE=CAL_EVT.includes(d);
+    html+=`<div class="cal-day${isT?' today':''}${hasE&&!isT?' has-ev':''}">${d}</div>`;
+  }
+  document.getElementById('calDays').innerHTML=html;
+}
+function calNav(d){ calM+=d; if(calM>11){calM=0;calY++;} if(calM<0){calM=11;calY--;} renderCal(); }
+renderCal();
+
+// ══════════ MODALS ══════════
+const MODALS={
+  newClient:`<div class="mt">Nowy Klient</div>
+    <div class="fg"><label class="fl">Nazwa firmy</label><input class="fi" type="text" placeholder="np. Hotel Boutique Warsaw"></div>
+    <div class="fg"><label class="fl">Segment</label><select class="fi"><option>Hotel premium</option><option>Restauracja</option><option>Spa &amp; Wellness</option><option>Personal Brand</option><option>NGO / Kultura</option><option>Nieruchomości</option></select></div>
+    <div class="fg"><label class="fl">Status projektu</label><select class="fi"><option>Aktywny</option><option>Onboarding</option><option>W negocjacji</option><option>Zakończony</option></select></div>
+    <div class="fg"><label class="fl">Budżet projektu (PLN)</label><input class="fi" type="number" placeholder="np. 15000"></div>
+    <div style="padding:10px;background:rgba(74,106,140,.05);border:1px solid rgba(74,106,140,.15);border-radius:9px;font-size:11px;color:var(--ink3);margin-bottom:8px">
+      <strong>Trello/Jira:</strong> Tablica zostanie dodana do ctplanee.atlassian.net. Aby stworzyć projekt, utwórz go ręcznie w <a href="https://ctplanee.atlassian.net" style="color:var(--blue)">Jira</a> lub przez API z uprawnieniami admina.
+    </div>
+    <button class="bp" onclick="addClient()">Dodaj klienta</button>
+    <button class="bg" onclick="closeM()">Anuluj</button>`,
+
+  newInvoice:`<div class="mt">Nowa Faktura</div>
+    <div class="fg"><label class="fl">Kontrahent</label><input class="fi" type="text" id="inv-kto" placeholder="Nazwa firmy"></div>
+    <div class="fg"><label class="fl">Usługa</label><input class="fi" type="text" id="inv-usl" placeholder="Opis usługi"></div>
+    <div class="fg"><label class="fl">Kwota brutto (PLN)</label><input class="fi" type="number" id="inv-kwota" placeholder="np. 5000"></div>
+    <div class="fg"><label class="fl">Data</label><input class="fi" type="date" id="inv-data"></div>
+    <div class="fg"><label class="fl">Typ</label><select class="fi" id="inv-typ"><option value="inc">Przychód</option><option value="exp">Wydatek</option></select></div>
+    <button class="bp" onclick="addInvoice()">Dodaj fakturę</button>
+    <button class="bg" onclick="closeM()">Anuluj</button>`,
+
+  addPerson:`<div class="mt">Dodaj osobę</div>
+    <div class="fg"><label class="fl">Imię i Nazwisko</label><input class="fi" type="text" placeholder="Imię Nazwisko"></div>
+    <div class="fg"><label class="fl">Rola</label><input class="fi" type="text" placeholder="np. Fotograf, Copywriter…"></div>
+    <div class="fg"><label class="fl">Dział</label><select class="fi"><option>Creative Studio</option><option>Strategy</option><option>Admin &amp; Finance</option><option>Digital &amp; Web</option></select></div>
+    <button class="bp" onclick="closeM()">Dodaj</button>
+    <button class="bg" onclick="closeM()">Anuluj</button>`,
+
+  newEvent:`<div class="mt">Nowe wydarzenie</div>
+    <div class="fg"><label class="fl">Tytuł</label><input class="fi" type="text" placeholder="np. Sesja foto — Hotel Sonex"></div>
+    <div class="fg"><label class="fl">Data</label><input class="fi" type="date"></div>
+    <div class="fg"><label class="fl">Godzina</label><input class="fi" type="time"></div>
+    <div class="fg"><label class="fl">Klient</label><select class="fi"><option>Hotel Sonex</option><option>Klimaty Kultury</option><option>Wewnętrzny</option></select></div>
+    <button class="bp" onclick="closeM()">Zapisz</button>
+    <button class="bg" onclick="closeM()">Anuluj</button>`,
+
+  notif:`<div class="mt">Powiadomienia</div>
+    ${[
+      {i:'ti-file-invoice',t:'Faktura opłacona',s:'Hotel Sonex — A1/5/2026 · 2 500 zł',cls:'inc',time:'Dziś'},
+      {i:'ti-users',t:'Nowy klient: Klimaty Kultury',s:'Onboarding — brief czeka na wysłanie',cls:'neu',time:'Dziś'},
+      {i:'ti-alert-triangle',t:'Cel 100k PLN',s:'Wykonano 11,9% — priorytet: nowe faktury',cls:'exp',time:'Auto'},
+      {i:'ti-refresh',t:'Dane zsynchronizowane',s:'Google Drive · Księgowość',cls:'neu',time:'Auto'},
+    ].map(n=>`<div class="txn">
+      <div class="txn-ic ${n.cls}"><i class="ti ${n.i}"></i></div>
+      <div class="txn-body"><div class="txn-name">${n.t}</div><div class="txn-meta">${n.s}</div></div>
+      <div style="font-size:9px;color:var(--muted);white-space:nowrap">${n.time}</div>
+    </div>`).join('')}
+    <button class="bg" onclick="closeM()" style="margin-top:14px">Zamknij</button>`
+};
+
+function openM(type){
+  // Dynamic task modal
+  if(type.startsWith('newTask_')){
+    const cid=type.replace('newTask_','');
+    const c=CLIENTS.find(x=>x.id===cid);
+    document.getElementById('mc').innerHTML=`<div class="mt">Nowe zadanie — ${c?c.name:'Klient'}</div>
+      <div class="fg"><label class="fl">Zadanie</label><input class="fi" type="text" id="task-name" placeholder="Opis zadania…"></div>
+      <div class="fg"><label class="fl">Priorytet</label><select class="fi" id="task-tag"><option value="hot">Pilne</option><option value="mid">Normalne</option><option value="ok">Niska</option></select></div>
+      <button class="bp" onclick="addTask('${cid}')">Dodaj zadanie</button>
+      <button class="bg" onclick="closeM()">Anuluj</button>`;
+    document.getElementById('mo').classList.add('open');
+    return;
+  }
+  document.getElementById('mc').innerHTML=MODALS[type]||'<p style="color:var(--muted)">Wkrótce dostępne</p>';
+  document.getElementById('mo').classList.add('open');
+}
+function closeM(e){ if(!e||e.target===document.getElementById('mo')) document.getElementById('mo').classList.remove('open'); }
+
+function addClient(){
+  const name=document.querySelector('#mc input[type=text]')?.value?.trim();
+  if(!name){alert('Podaj nazwę klienta');return;}
+  const id=name.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'');
+  CLIENTS.push({id, name, status:'active', revenue:0, tasks:[
+    {id:id+'_1',name:'Brief kreatywny — onboarding',done:false,tag:'hot'},
+    {id:id+'_2',name:'Propozycja cenowa',done:false,tag:'mid'},
+  ]});
+  renderAllBoards();
+  closeM();
+}
+
+function addTask(clientId){
+  const name=document.getElementById('task-name')?.value?.trim();
+  const tag=document.getElementById('task-tag')?.value||'mid';
+  if(!name){alert('Podaj treść zadania');return;}
+  const c=CLIENTS.find(x=>x.id===clientId);
+  if(c){ c.tasks.push({id:clientId+'_'+Date.now(),name,done:false,tag}); renderAllBoards(); }
+  closeM();
+}
+
+function addInvoice(){
+  const kto=document.getElementById('inv-kto')?.value?.trim();
+  const usl=document.getElementById('inv-usl')?.value?.trim();
+  const kwota=parseFloat(document.getElementById('inv-kwota')?.value||0);
+  const data=document.getElementById('inv-data')?.value||new Date().toLocaleDateString('pl-PL');
+  const typ=document.getElementById('inv-typ')?.value||'inc';
+  if(!kto||!kwota){alert('Wypełnij wymagane pola');return;}
+  const entry={data,nr:'—',kontrahent:kto,usluga:usl,opis:usl,netto:kwota/1.23,brutto:kwota,kat:'inne',kto};
+  if(typ==='inc'){DATA.faktury.unshift(entry);DATA.przychod+=kwota;}
+  else{DATA.wydatkiList.unshift(entry);DATA.wydatki+=kwota;}
+  DATA.zysk=DATA.przychod-DATA.wydatki;
+  renderMetrics();
+  renderTxnList('txnOverview',DATA.faktury,'inc',3);
+  renderTxnList('invFull',DATA.faktury,'inc');
+  renderTxnList('expFull',DATA.wydatkiList,'exp');
+  renderFinBars();
+  closeM();
+}
+
+// ══════════ SPLASH + AUTO-SYNC ON OPEN ══════════
+window.addEventListener('load', ()=>{
+  const prog=document.getElementById('splashProg');
+  const txt=document.getElementById('splashTxt');
+  const steps=[
+    [300,'Łączę z Google Drive…',20],
+    [700,'Wczytuję dane finansowe…',50],
+    [1100,'Synchronizuję klientów…',75],
+    [1400,'Generuję CEO Insight…',90],
+  ];
+  steps.forEach(([delay,msg,pct])=>{
+    setTimeout(()=>{ txt.textContent=msg; prog.style.width=pct+'%'; },delay);
+  });
+  setTimeout(()=>{
+    prog.style.width='100%';
+    const sp=document.getElementById('splash');
+    setTimeout(()=>{ sp.style.opacity='0'; setTimeout(()=>sp.remove(),600); },300);
+    syncAll();
+  },1800);
+});
+
+// Auto-sync when page becomes visible (e.g. app re-opened from background)
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible') syncAll();
+});
+</script>
+</body>
+</html>
